@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Student Movement History - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🗺️ Student Movement History</h1>
+    <a href="{{ url_for('dashboard.reports') }}" class="btn btn-secondary">← Back to Reports</a>
+</div>
+
+<div class="report-controls">
+    <form method="GET">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="student_id">Student:</label>
+                <select id="student_id" name="student_id" required>
+                    <option value="">-- Select Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}" {% if selected_student_id|int == student.id %}selected{% endif %}>
+                        {{ student.student_name }} ({{ student.student_number }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="start_date">From:</label>
+                <input type="datetime-local" id="start_date" name="start_date" value="{{ start_date }}">
+            </div>
+
+            <div class="form-group">
+                <label for="end_date">To:</label>
+                <input type="datetime-local" id="end_date" name="end_date" value="{{ end_date }}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if history %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Gateway</th>
+            <th>Location</th>
+            <th>RSSI</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log_record in history %}
+            {% set log, gateway_id, location = log_record %}
+            <tr>
+                <td><code>{{ gateway_id }}</code></td>
+                <td>{{ location }}</td>
+                <td>{{ log.rssi }} dBm</td>
+                <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-summary">
+    <p><strong>Total Detections:</strong> {{ history|length }}</p>
+</div>
+{% elif selected_student_id %}
+<p class="empty-message">No detections found for this student in the selected date range.</p>
+{% else %}
+<p class="empty-message">Select a student to view their movement history.</p>
+{% endif %}
+{% endblock %}

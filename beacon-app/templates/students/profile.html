@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.student_name }} - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👤 {{ student.student_name }}</h1>
+    <a href="{{ url_for('dashboard.students_list') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="profile-container">
+    <div class="profile-info">
+        <h2>Student Information</h2>
+        <dl>
+            <dt>Name:</dt>
+            <dd>{{ student.student_name }}</dd>
+            
+            <dt>Student Number:</dt>
+            <dd>{{ student.student_number }}</dd>
+            
+            <dt>Class:</dt>
+            <dd>{{ student.class_name }}</dd>
+            
+            <dt>UUID:</dt>
+            <dd><code>{{ student.uuid }}</code></dd>
+            
+            <dt>MAC Address:</dt>
+            <dd>{{ student.mac_address or 'Not set' }}</dd>
+            
+            <dt>Status:</dt>
+            <dd>
+                {% if student.active %}
+                    <span class="badge badge-active">Active</span>
+                {% else %}
+                    <span class="badge badge-inactive">Inactive</span>
+                {% endif %}
+            </dd>
+        </dl>
+        
+        <div class="action-buttons">
+            <a href="{{ url_for('dashboard.student_edit', student_id=student.id) }}" class="btn btn-primary">Edit</a>
+            <form method="POST" action="{{ url_for('dashboard.student_toggle', student_id=student.id) }}" style="display:inline;">
+                <button type="submit" class="btn {% if student.active %}btn-danger{% else %}btn-success{% endif %}">
+                    {% if student.active %}Deactivate{% else %}Activate{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="profile-logs">
+        <h2>Recent Beacon Detections (Last 50)</h2>
+        
+        {% if recent_logs %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Gateway</th>
+                    <th>RSSI</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                    <td>{{ log.gateway.gateway_id }}</td>
+                    <td>{{ log.rssi }} dBm</td>
+                    <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-message">No detections recorded yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

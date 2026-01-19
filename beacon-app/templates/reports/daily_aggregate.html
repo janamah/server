@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Aggregate Report - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Daily Aggregate Report</h1>
+    <a href="{{ url_for('dashboard.reports') }}" class="btn btn-secondary">← Back to Reports</a>
+</div>
+
+<div class="report-controls">
+    <form method="GET" class="inline-form">
+        <label for="start_date">From:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+        
+        <label for="end_date">To:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+        
+        <button type="submit" class="btn btn-small">Update</button>
+    </form>
+</div>
+
+<h2>{{ start_date }} to {{ end_date }}</h2>
+
+{% if daily_stats %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Total Detections</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stat in daily_stats %}
+        <tr>
+            <td>{{ stat.date }}</td>
+            <td>{{ stat.detection_count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-summary">
+    {% set total_detections = daily_stats|map(attribute='detection_count')|sum %}
+    <p><strong>Total Detections:</strong> {{ total_detections }}</p>
+    <p><strong>Days with Activity:</strong> {{ daily_stats|length }}</p>
+    {% if daily_stats %}
+    <p><strong>Average per Day:</strong> {{ (total_detections / daily_stats|length)|round(1) }}</p>
+    {% endif %}
+</div>
+{% else %}
+<p class="empty-message">No data for the selected date range.</p>
+{% endif %}
+{% endblock %}

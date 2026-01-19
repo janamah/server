@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Beacon System{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h1>📊 Beacon Detection Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Active Students</div>
+            <div class="stat-value">{{ active_students }}</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Gateways</div>
+            <div class="stat-value">{{ gateway_count }}</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Detections Today</div>
+            <div class="stat-value">{{ logs_today }}</div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <a href="{{ url_for('dashboard.student_add') }}" class="btn btn-primary">+ Add Student</a>
+            <a href="{{ url_for('dashboard.gateway_add') }}" class="btn btn-primary">+ Add Gateway</a>
+            <a href="{{ url_for('dashboard.live') }}" class="btn btn-secondary">View Live Monitoring</a>
+            <a href="{{ url_for('dashboard.reports') }}" class="btn btn-secondary">Generate Reports</a>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>System Information</h3>
+        <ul>
+            <li><strong>Purpose:</strong> Track student location via Bluetooth beacon detection</li>
+            <li><strong>Data:</strong> Stores beacon events with RSSI signal strength</li>
+            <li><strong>Reports:</strong> Daily attendance, movement history, and aggregate statistics</li>
+            <li><strong>API:</strong> POST /api/beacon-event for ESP32 gateway integration</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

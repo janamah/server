@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Students - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👥 Students</h1>
+    <a href="{{ url_for('dashboard.student_add') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+{% if students %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Number</th>
+            <th>Class</th>
+            <th>UUID</th>
+            <th>MAC Address</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td><a href="{{ url_for('dashboard.student_profile', student_id=student.id) }}">{{ student.student_name }}</a></td>
+            <td>{{ student.student_number }}</td>
+            <td>{{ student.class_name }}</td>
+            <td><code>{{ student.uuid[:8] }}...</code></td>
+            <td>{{ student.mac_address or '-' }}</td>
+            <td>
+                {% if student.active %}
+                    <span class="badge badge-active">Active</span>
+                {% else %}
+                    <span class="badge badge-inactive">Inactive</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('dashboard.student_edit', student_id=student.id) }}" class="btn btn-small">Edit</a>
+                <form method="POST" action="{{ url_for('dashboard.student_toggle', student_id=student.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-small {% if student.active %}btn-danger{% else %}btn-success{% endif %}">
+                        {% if student.active %}Deactivate{% else %}Activate{% endif %}
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">No students yet. <a href="{{ url_for('dashboard.student_add') }}">Add one now</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Beacon Detection System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{{ url_for('dashboard.home') }}" class="logo">🔔 Beacon System</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard.home') }}">Home</a></li>
+                <li><a href="{{ url_for('dashboard.students_list') }}">Students</a></li>
+                <li><a href="{{ url_for('dashboard.gateways_list') }}">Gateways</a></li>
+                <li><a href="{{ url_for('dashboard.live') }}">Live</a></li>
+                <li><a href="{{ url_for('dashboard.reports') }}">Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                        <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Beacon Detection System. Lightweight local network beacon tracking.</p>
+    </footer>
+</body>
+</html>

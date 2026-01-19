@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Attendance Report - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 Daily Attendance Report</h1>
+    <a href="{{ url_for('dashboard.reports') }}" class="btn btn-secondary">← Back to Reports</a>
+</div>
+
+<div class="report-controls">
+    <form method="GET" class="inline-form">
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" value="{{ report_date }}">
+        <button type="submit" class="btn btn-small">Update</button>
+    </form>
+</div>
+
+<h2>{{ report_date }}</h2>
+
+{% if attendance %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Student #</th>
+            <th>Class</th>
+            <th>First Detection</th>
+            <th>Total Detections</th>
+            <th>Locations</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in attendance %}
+        <tr>
+            <td>{{ record.student_name }}</td>
+            <td>{{ record.student_number }}</td>
+            <td>{{ record.class_name }}</td>
+            <td>
+                {% if record.first_detection %}
+                    {{ record.first_detection.strftime('%H:%M:%S') }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ record.detection_count }}</td>
+            <td>{{ record.locations }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-summary">
+    <p><strong>Total Students:</strong> {{ attendance|length }}</p>
+    <p><strong>Students Present:</strong> {{ attendance|selectattr('detection_count', '>', 0)|list|length }}</p>
+</div>
+{% else %}
+<p class="empty-message">No attendance data for this date.</p>
+{% endif %}
+{% endblock %}

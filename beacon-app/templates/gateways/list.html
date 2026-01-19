@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Gateways - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚪 Gateways</h1>
+    <a href="{{ url_for('dashboard.gateway_add') }}" class="btn btn-primary">+ Add Gateway</a>
+</div>
+
+{% if gateways %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Gateway ID</th>
+            <th>Location</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for gateway in gateways %}
+        <tr>
+            <td><code>{{ gateway.gateway_id }}</code></td>
+            <td>{{ gateway.location }}</td>
+            <td>{{ gateway.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                <a href="{{ url_for('dashboard.gateway_edit', gateway_id=gateway.id) }}" class="btn btn-small">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">No gateways yet. <a href="{{ url_for('dashboard.gateway_add') }}">Add one now</a></p>
+{% endif %}
+{% endblock %}

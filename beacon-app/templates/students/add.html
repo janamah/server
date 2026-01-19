@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Beacon System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>➕ Add Student</h1>
+</div>
+
+<form method="POST" class="form-container">
+    <div class="form-group">
+        <label for="student_name">Student Name *</label>
+        <input type="text" id="student_name" name="student_name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="student_number">Student Number *</label>
+        <input type="text" id="student_number" name="student_number" required>
+    </div>
+
+    <div class="form-group">
+        <label for="class_name">Class *</label>
+        <input type="text" id="class_name" name="class_name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="uuid">UUID (Beacon ID) *</label>
+        <input type="text" id="uuid" name="uuid" placeholder="123e4567-e89b-12d3-a456-426614174000" required>
+        <small>Unique identifier for this student's beacon</small>
+    </div>
+
+    <div class="form-group">
+        <label for="mac_address">MAC Address (optional)</label>
+        <input type="text" id="mac_address" name="mac_address" placeholder="AA:BB:CC:DD:EE:FF">
+        <small>Device MAC address - if set, gateway will validate it on detections</small>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Add Student</button>
+        <a href="{{ url_for('dashboard.students_list') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
